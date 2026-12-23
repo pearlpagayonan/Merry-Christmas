@@ -70,6 +70,56 @@ button:focus-visible{outline:3px solid #4d9dda;outline-offset:3px}button:active{
 .gift-instruction{font-weight:750;font-size:clamp(12px,2.7vw,16px);color:#285a83;white-space:nowrap;text-shadow:0 1px 5px white,0 1px 2px white;background:#f2faffb3;padding:5px 12px;border-radius:999px}
 #love{z-index:3}
 @media(max-height:450px){.gift{height:30px!important;width:36px}.gift-instruction{font-size:12px}.gift-row{gap:3px}#gifts{gap:3px}}
+
+/* Place controls away from the gifts and hide the prompt permanently after the first click. */
+#replay{left:auto;right:16px;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:none;font-size:12px;padding:9px 14px;white-space:nowrap}
+#replay:active{transform:scale(.97)}
+#music{top:auto;left:16px;right:auto;bottom:calc(env(safe-area-inset-bottom) + 14px)}
+#gifts.in-surprise{opacity:0!important;visibility:hidden}
+#gifts.in-surprise .gift{pointer-events:none}
+.gift.opened{opacity:.72;transform:none;pointer-events:auto;filter:saturate(.75)}
+.gift.opened:focus-visible,.gift.opened:hover{transform:translateY(-6px)}
+#gift-instruction[hidden],#back-gifts[hidden],.surprise[hidden]{display:none!important}
+#back-gifts{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:7;pointer-events:auto;border:1px solid #b7d8ed;background:#fff;color:#37688e;box-shadow:0 5px 18px #2b62984d;border-radius:999px;font-size:13px;font-weight:750;padding:10px 21px;white-space:nowrap}
+#back-gifts:active{transform:translateX(-50%) scale(.96)}
+.surprise{position:absolute;left:50%;top:48%;width:min(88vw,400px);transform:translate(-50%,-50%);z-index:4;pointer-events:none;display:grid;justify-items:center;gap:12px;opacity:0}
+.surprise.pop{animation:giftPop 1.05s cubic-bezier(.2,.8,.2,1.15) forwards}
+@keyframes giftPop{0%{transform:translate(-50%,-50%) scale(.12) translateY(18vh);opacity:0}70%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.bouquet{position:relative;width:min(72vw,300px);height:min(48vh,330px);min-height:190px;filter:drop-shadow(0 12px 21px #2f5c8b66)}
+.flower{position:absolute;height:var(--h);width:30px;left:50%;bottom:19%;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--a));}
+.tulip-stem{position:absolute;left:13px;top:19px;bottom:0;width:5px;background:linear-gradient(90deg,#517d56,#acdb9b,#427b57);border-radius:4px}
+.tulip-stem:before,.tulip-stem:after{content:"";position:absolute;width:25px;height:65px;background:linear-gradient(110deg,#63a764,#a3cc90 50%,#36865e);border-radius:100% 0% 100% 5%;left:-23px;top:35%;transform:rotate(-25deg);transform-origin:right bottom}
+.tulip-stem:after{left:2px;top:52%;width:23px;height:54px;transform:scaleX(-1) rotate(-18deg)}
+.tulip{position:absolute;left:50%;top:0;width:46px;height:52px;transform:translateX(-50%);background:linear-gradient(110deg,#4296e2 4%,#76c9ff 55%,#275ec1 99%);border-radius:45% 45% 47% 47%;box-shadow:inset -2px -5px 10px #2c64ad66}
+.tulip:before,.tulip:after{content:"";position:absolute;height:43px;width:29px;top:1px;border-radius:65% 10% 48% 50%;background:linear-gradient(135deg,#b6e8ff,#6298e8 55%,#4269c9);transform:rotate(-17deg);left:0;box-shadow:0 2px 6px #254a9440}
+.tulip:after{left:auto;right:0;transform:scaleX(-1) rotate(-17deg);background:linear-gradient(135deg,#87d1ff,#3e7ddc 70%)}
+.wrapper{position:absolute;width:80%;height:63%;left:10%;bottom:0;clip-path:polygon(0 6%,24% 0,50% 7%,77% 0,100% 7%,66% 92%,48% 100%,32% 92%);background:linear-gradient(125deg,#d6ecfa 0%,#f6fcff 21%,#91c9ec 23%,#d2ebfb 47%,#f9fcff 48%,#a6cde7 52%,#f4faff 81%,#afcce7 85%)}
+.tie{position:absolute;left:50%;bottom:17%;width:60px;height:13px;background:linear-gradient(180deg,#f6d5e8,#e38bab);transform:translateX(-50%) rotate(-6deg);border-radius:4px;box-shadow:0 2px 4px #74475344}
+.tie:before,.tie:after{content:"";position:absolute;top:-9px;left:5px;width:26px;height:23px;background:#f4b1cf;border-radius:100% 25% 30% 100%;transform:rotate(26deg)}
+.tie:after{left:auto;right:5px;transform:scaleX(-1) rotate(26deg)}
+.flower-card{position:absolute;right:0;bottom:22%;width:57%;padding:12px 5px;text-align:center;color:#305e91;font:700 clamp(22px,5vw,33px)/.95 ChristmasScript,cursive;background:#fff;box-shadow:0 4px 15px #28587a40;border:1px solid #b2d7f1;border-radius:3px;transform:rotate(7deg)}
+.heart-stage{width:min(68vw,300px);height:min(65vw,280px);max-height:44vh;display:grid;place-items:center;filter:drop-shadow(0 9px 26px #bc3f7270)}
+.big-heart{height:min(45vw,175px);width:min(45vw,175px);max-height:25vh;max-width:25vh;background:linear-gradient(135deg,#ffadc7,#ed467c 52%,#cc275b);position:relative;transform:rotate(-45deg);margin-top:14%;animation:throb 1.2s 1.1s ease-in-out infinite}
+.big-heart:before,.big-heart:after{content:"";position:absolute;width:100%;height:100%;border-radius:50%;background:inherit;top:-50%;left:0}
+.big-heart:after{top:0;left:50%;background:linear-gradient(135deg,#ff9ebd,#e64175 70%,#cc275b)}
+@keyframes throb{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.08)}}
+.santa-card{display:grid;justify-items:center;gap:15px;width:100%}
+.santa{width:160px;height:178px;position:relative;filter:drop-shadow(0 6px 12px #2c578554)}
+.santa-body{position:absolute;bottom:0;left:10px;right:10px;height:76px;background:linear-gradient(115deg,#fa635a,#bc252c);border-radius:45% 45% 18px 18px}
+.santa-body:after{content:"";position:absolute;top:45px;left:0;right:0;height:15px;background:#303947;border-radius:4px}
+.santa-buckle{position:absolute;width:28px;height:18px;bottom:13px;left:66px;border:4px solid #ffd66c;background:#303947;z-index:1;border-radius:3px}
+.santa-face{position:absolute;top:41px;left:35px;width:90px;height:92px;background:linear-gradient(120deg,#ffddbe,#e8aa95);border-radius:45%}
+.santa-beard{position:absolute;top:82px;left:30px;width:100px;height:65px;background:linear-gradient(140deg,#fff,#ecf5ff);border-radius:25% 25% 65% 65%;box-shadow:0 2px 7px #567d9d22}
+.santa-nose{position:absolute;top:77px;left:70px;width:20px;height:14px;background:#f5ac9d;border-radius:50%;z-index:3}
+.santa-eyes{position:absolute;top:68px;left:57px;width:6px;height:7px;border-radius:50%;background:#35445c;box-shadow:40px 0 #35445c}
+.santa-moustache{position:absolute;top:87px;left:43px;width:74px;height:19px;border-radius:20% 20% 60% 60%;background:#fff;z-index:2}
+.santa-hat{position:absolute;top:0;left:34px;width:103px;height:66px;background:linear-gradient(120deg,#ff7771,#b92732);clip-path:polygon(0 95%,14% 31%,37% 0,69% 6%,91% 23%,100% 75%,79% 57%,80% 95%);border-radius:20px}
+.santa-brim{position:absolute;top:47px;left:26px;width:105px;height:17px;background:#f7fcff;border-radius:12px;box-shadow:0 2px 5px #607a9d42;transform:rotate(-5deg)}
+.santa-pom{position:absolute;top:36px;left:124px;width:23px;height:23px;background:#fff;border-radius:50%}
+.speech{position:relative;background:#fff;border:1px solid #b9d8ef;padding:17px 18px;border-radius:19px;color:#315b80;font-size:clamp(16px,4.4vw,22px);font-weight:650;line-height:1.25;box-shadow:0 10px 34px #345c8b38;text-align:center}
+.speech:before{content:"";position:absolute;top:-10px;left:50%;width:18px;height:18px;background:white;border-top:1px solid #b9d8ef;border-left:1px solid #b9d8ef;transform:translateX(-50%) rotate(45deg)}
+@media(max-height:510px){#gifts{gap:3px}.gift{height:30px!important;width:34px}.santa{transform:scale(.72);margin:-23px 0}.speech{font-size:16px;padding:12px}.flower-card{padding:4px}.bouquet{height:190px;min-height:0}.surprise{gap:5px}}
+@media(prefers-reduced-motion:reduce){.surprise.pop{animation:none;opacity:1}.big-heart{animation:none}}
 </style>
 </head>
 <body>
@@ -104,15 +154,19 @@ button:focus-visible{outline:3px solid #4d9dda;outline-offset:3px}button:active{
 <div class="scene-title">Merry Christmas<small>From Pearl, with love</small></div>
 <div id="gifts" hidden>
 <div class="gift-row" aria-label="Christmas gifts">
-<button type="button" class="gift" aria-label="Open red gift"><span class="bow"></span></button>
-<button type="button" class="gift" aria-label="Open golden gift"><span class="bow"></span></button>
-<button type="button" class="gift" aria-label="Open burgundy gift"><span class="bow"></span></button>
-<button type="button" class="gift" aria-label="Open yellow gift"><span class="bow"></span></button>
-</div><span class="gift-instruction">Open one of the gifts</span></div>
+<button type="button" class="gift" data-gift="1" aria-label="Open gift 1"><span class="bow"></span></button>
+<button type="button" class="gift" data-gift="2" aria-label="Open gift 2"><span class="bow"></span></button>
+<button type="button" class="gift" data-gift="3" aria-label="Open gift 3"><span class="bow"></span></button>
+<button type="button" class="gift" data-gift="4" aria-label="Open gift 4"><span class="bow"></span></button>
+</div><span class="gift-instruction" id="gift-instruction">Open one of the gifts</span></div>
 <div id="love" role="status" aria-live="polite" hidden>
 <div class="plane" aria-hidden="true"><div class="plane-wing"></div><div class="plane-wing lower"></div><div class="plane-wing crease"></div></div>
 <div class="paper"><span class="words" lang="is">Ég elska þig</span><span class="heart" aria-hidden="true">♥</span></div>
 </div>
+<div class="surprise" id="bouquet-surprise" hidden role="status" aria-label="A bouquet of blue tulips and a Christmas card"><div class="bouquet"><div class="flower" style="--a:-39deg;--h:69%"><div class="tulip-stem"></div><div class="tulip"></div></div><div class="flower" style="--a:-25deg;--h:84%"><div class="tulip-stem"></div><div class="tulip"></div></div><div class="flower" style="--a:-13deg;--h:92%"><div class="tulip-stem"></div><div class="tulip"></div></div><div class="flower" style="--a:0deg;--h:100%"><div class="tulip-stem"></div><div class="tulip"></div></div><div class="flower" style="--a:14deg;--h:86%"><div class="tulip-stem"></div><div class="tulip"></div></div><div class="flower" style="--a:27deg;--h:79%"><div class="tulip-stem"></div><div class="tulip"></div></div><div class="flower" style="--a:41deg;--h:67%"><div class="tulip-stem"></div><div class="tulip"></div></div><div class="wrapper"></div><div class="tie"></div><div class="flower-card">Merry Christmas</div></div></div>
+<div class="surprise" id="heart-surprise" hidden role="status" aria-label="A big heart"><div class="heart-stage"><div class="big-heart"></div></div></div>
+<div class="surprise" id="santa-surprise" hidden role="status"><div class="santa-card"><div class="santa" aria-hidden="true"><div class="santa-body"></div><div class="santa-buckle"></div><div class="santa-face"></div><div class="santa-eyes"></div><div class="santa-beard"></div><div class="santa-moustache"></div><div class="santa-nose"></div><div class="santa-hat"></div><div class="santa-brim"></div><div class="santa-pom"></div></div><div class="speech">Ho ho ho, enough with the gifts you are too much spoiled</div></div></div>
+<button id="back-gifts" hidden>Back to gifts</button>
 <button id="music" aria-pressed="true" aria-label="Turn Christmas music off">♫ Music on</button>
 <button id="replay" hidden>Watch the magic again</button>
 </section>
@@ -156,39 +210,39 @@ magicTrail.push({x,y,time:t});magicTrail=magicTrail.filter(p=>t-p.time<1100);c.s
 function path(fill,draw,stroke=null,width=1){c.beginPath();draw(c);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
 function ellipse(x,y,rx,ry,fill){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill()}
 function gradient(x1,y1,x2,y2,a,b){const g=c.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,a);g.addColorStop(1,b);return g}
-function drawBoy(cx,base,h,t){c.save();c.translate(cx,base);c.scale(h/170,h/170);const sway=reduced?0:Math.sin(t*.002)*1.4;c.translate(sway,0);
-ellipse(0,1,23,4,'#3f6e8d25');
-// trousers and sneakers
-path(gradient(-13,-65,16,-5,'#9097a3','#555f70'),p=>{p.moveTo(-12,-74);p.lineTo(14,-74);p.lineTo(17,-31);p.lineTo(15,-4);p.lineTo(4,-4);p.lineTo(1,-43);p.lineTo(-4,-3);p.lineTo(-15,-3);p.closePath()});
-path('#eff6fb',p=>{p.moveTo(-15,-8);p.lineTo(-4,-8);p.lineTo(-3,-1);p.quadraticCurveTo(-4,3,-20,2);p.quadraticCurveTo(-24,0,-20,-4);p.closePath()});
-path('#f4f8fb',p=>{p.moveTo(4,-8);p.lineTo(15,-8);p.lineTo(20,-1);p.quadraticCurveTo(19,3,2,2);p.lineTo(0,-1);p.closePath()});
-path('#738497',p=>{p.moveTo(-22,1);p.lineTo(-3,1);p.moveTo(1,1);p.lineTo(20,1)},'#738497',1);
-// hoodie torso with hood draping behind neck
-path(gradient(-20,-125,22,-73,'#79b9dd','#357aa7'),p=>{p.moveTo(-8,-126);p.quadraticCurveTo(-23,-122,-23,-104);p.lineTo(-18,-74);p.quadraticCurveTo(0,-69,20,-75);p.lineTo(22,-105);p.quadraticCurveTo(20,-120,10,-126);p.closePath()});
-path('#5798c3',p=>{p.moveTo(-1,-126);p.quadraticCurveTo(14,-136,19,-123);p.quadraticCurveTo(24,-117,15,-111);p.quadraticCurveTo(8,-114,-1,-126);p.closePath()},'#3c78a0',.8);
-path('#64a6d0',p=>{p.moveTo(11,-117);p.quadraticCurveTo(21,-115,24,-104);p.lineTo(18,-75);p.quadraticCurveTo(12,-72,8,-77);p.lineTo(10,-103);p.quadraticCurveTo(5,-109,11,-117);p.closePath()},'#437fa8',.8);
-path('#e7bda2',p=>{p.moveTo(9,-79);p.lineTo(18,-79);p.lineTo(17,-71);p.quadraticCurveTo(12,-66,9,-72);p.closePath()});
-path('#e1b59a',p=>{p.moveTo(-9,-138);p.lineTo(5,-138);p.lineTo(8,-124);p.quadraticCurveTo(-2,-120,-10,-125);p.closePath()});
-// side profile looking to the left
-path('#f4d2b5',p=>{p.moveTo(11,-157);p.quadraticCurveTo(9,-169,-5,-168);p.quadraticCurveTo(-17,-166,-17,-151);p.lineTo(-20,-146);p.lineTo(-15,-144);p.quadraticCurveTo(-14,-136,-7,-134);p.quadraticCurveTo(7,-132,11,-144);p.closePath()});
-ellipse(6,-147,4.2,5,'#ebc2a6');
-path(gradient(-16,-169,12,-138,'#ffe2a1','#bd8a43'),p=>{p.moveTo(-18,-157);p.quadraticCurveTo(-21,-169,-8,-174);p.quadraticCurveTo(7,-178,14,-166);p.quadraticCurveTo(18,-156,10,-145);p.lineTo(5,-151);p.quadraticCurveTo(-1,-151,0,-162);p.quadraticCurveTo(-7,-157,-17,-160);p.closePath()});
-path(null,p=>{p.moveTo(-15,-164);p.quadraticCurveTo(-4,-172,6,-166);p.moveTo(-5,-172);p.quadraticCurveTo(7,-172,11,-158)},'#fff0bd',1.3);
-ellipse(-13,-152,1.1,1.25,'#425269');
+function poly(points,fill){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill()}
+function block(x,y,w,h,depth,front,side,top){poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],gradient(x,y,x+w,y+h,front[0],front[1]));poly([[x+w,y],[x+w+depth,y-depth*.45],[x+w+depth,y+h-depth*.45],[x+w,y+h]],side);poly([[x,y],[x+depth,y-depth*.45],[x+w+depth,y-depth*.45],[x+w,y]],top)}
+function blockBoy(cx,base,h,t){c.save();c.translate(cx,base);c.scale(h/170,h/170);
+// 3D cuboid silhouette, facing the left side of the screen.
+ellipse(0,1,22,4,'#3f6e8d25');
+block(-15,-63,13,61,5,['#9aa1ac','#737c88'],'#626a78','#abb1b9');block(1,-63,13,61,5,['#959ba6','#66717f'],'#4e5867','#a5adb6');
+block(-17,-7,17,8,4,['#e8f4fa','#c2d2e3'],'#8ea5bb','#ffffff');block(0,-7,16,8,4,['#f7f9fc','#bccdde'],'#94a5b9','#ffffff');
+block(-18,-123,32,63,8,['#78bee4','#367eae'],'#316d99','#91cbe8');block(12,-119,11,49,5,['#6aaed6','#3a83b1'],'#255f89','#83c7e8');block(12,-70,11,8,5,['#f0c9a8','#d7a789'],'#b98a72','#f9d5b6');
+poly([[-6,-123],[10,-127],[17,-115],[7,-108],[-3,-114]],gradient(-6,-123,17,-109,'#92c9e6','#3b80ac'));
+block(-15,-161,30,32,9,['#f9d9b9','#e1b091'],'#c69b7a','#ffe6c7');
+block(-17,-168,32,12,9,['#f6daa0','#d0a054'],'#a67433','#ffe3a5');
+poly([[15,-156],[24,-160],[24,-139],[15,-135],[12,-143],[12,-155]],'#c49248');
+poly([[-17,-159],[-9,-159],[-9,-151],[-4,-151],[-4,-156],[3,-156],[3,-161],[-17,-161]],'#ddb16c');
+c.fillStyle='#526178';c.fillRect(-13,-149,4,3);c.fillStyle='#edc3a3';c.fillRect(-17,-142,4,4);
 c.restore()}
-function drawGirl(cx,base,h,t){c.save();c.translate(cx,base);c.scale(h/170,h/170);const sway=reduced?0:Math.sin(t*.002+1)*1.15;c.translate(sway,0);
-ellipse(0,1,20,3.5,'#3f6e8d20');
-path('#e7b49b',p=>{p.moveTo(-9,-30);p.lineTo(-1,-30);p.lineTo(-4,-3);p.lineTo(-11,-3);p.closePath();p.moveTo(4,-30);p.lineTo(12,-30);p.lineTo(11,-3);p.lineTo(3,-3);p.closePath()});path('#db7da2',p=>{p.moveTo(-11,-5);p.lineTo(-4,-5);p.lineTo(-3,1);p.lineTo(-17,1);p.quadraticCurveTo(-19,-2,-11,-5);p.moveTo(3,-5);p.lineTo(11,-5);p.lineTo(15,1);p.lineTo(1,1);p.closePath()});
-path(gradient(-22,-79,27,-24,'#ffc1d9','#db78a1'),p=>{p.moveTo(-10,-111);p.quadraticCurveTo(-18,-108,-17,-91);p.lineTo(-11,-75);p.quadraticCurveTo(-20,-53,-32,-38);p.quadraticCurveTo(-9,-28,5,-30);p.quadraticCurveTo(25,-31,33,-39);p.quadraticCurveTo(20,-61,13,-77);p.lineTo(16,-99);p.quadraticCurveTo(12,-112,5,-112);p.closePath()});
-path(null,p=>{p.moveTo(-10,-74);p.quadraticCurveTo(3,-70,14,-75);p.moveTo(-7,-66);p.quadraticCurveTo(-11,-51,-18,-40);p.moveTo(6,-65);p.quadraticCurveTo(8,-53,12,-37)},'#df86aa',1.8);
-path('#efc6ac',p=>{p.moveTo(9,-106);p.quadraticCurveTo(18,-108,22,-98);p.lineTo(19,-80);p.quadraticCurveTo(15,-73,12,-78);p.lineTo(13,-93);p.lineTo(8,-99);p.closePath()});
-path('#efc6ac',p=>{p.moveTo(-8,-125);p.lineTo(6,-125);p.lineTo(8,-110);p.quadraticCurveTo(-1,-105,-9,-111);p.closePath()});
-path('#f1c7ab',p=>{p.moveTo(11,-150);p.quadraticCurveTo(7,-170,-6,-166);p.quadraticCurveTo(-18,-163,-17,-148);p.lineTo(-20,-143);p.lineTo(-15,-141);p.quadraticCurveTo(-13,-132,-6,-130);p.quadraticCurveTo(9,-129,11,-144);p.closePath()});
-path(gradient(-17,-170,20,-105,'#202635','#111723'),p=>{p.moveTo(-20,-153);p.quadraticCurveTo(-23,-169,-8,-173);p.quadraticCurveTo(6,-178,16,-166);p.quadraticCurveTo(23,-156,20,-142);p.quadraticCurveTo(15,-122,23,-104);p.quadraticCurveTo(7,-97,-6,-104);p.quadraticCurveTo(0,-121,-2,-135);p.quadraticCurveTo(1,-148,-3,-158);p.quadraticCurveTo(-13,-153,-20,-153);p.closePath()});
-path(null,p=>{p.moveTo(6,-166);p.quadraticCurveTo(17,-157,12,-137);p.quadraticCurveTo(9,-119,15,-106)},'#4b4b58',1.4);
-ellipse(-13,-148,1.15,1.25,'#2e3546');
+function blockGirl(cx,base,h,t){c.save();c.translate(cx,base);c.scale(h/170,h/170);
+ellipse(0,1,19,3,'#3f6e8d25');
+block(-12,-41,10,38,4,['#f0c4aa','#dba589'],'#c99178','#f6d0b7');block(2,-41,10,38,4,['#edbea3','#d7a084'],'#c49078','#f5d3b8');block(-15,-7,14,8,4,['#e68cb0','#c35e8d'],'#a95983','#ffd0e4');block(0,-7,14,8,4,['#f0a6c3','#d56f98'],'#b9658d','#ffd8e8');
+block(-14,-115,27,44,7,['#ffbfd8','#e58ab0'],'#c76b96','#ffd3e5');
+poly([[-14,-73],[13,-73],[25,-37],[-24,-37]],gradient(-24,-73,25,-37,'#ffb4d0','#dc78a3'));poly([[13,-73],[20,-76],[31,-40],[25,-37]],'#cb7199');poly([[-14,-73],[13,-73],[20,-76],[-7,-76]],'#ffcee1');
+poly([[-4,-72],[-8,-39],[-4,-39],[1,-72]],'#f5a6c6');
+block(-22,-111,10,31,4,['#f5bdd1','#da83aa'],'#b96c91','#ffd6e7');block(-22,-80,10,9,4,['#f1c4a9','#e3ac90'],'#c9957e','#ffd4b8');
+block(-14,-158,29,34,8,['#f4ccb0','#e1ad91'],'#c78f78','#f9d5bd');
+block(-16,-165,32,11,9,['#363c4d','#171c2a'],'#171b27','#53596a');
+// Long flowing rectangular dark hair, down to the waist.
+poly([[9,-157],[23,-161],[23,-78],[18,-70],[7,-73],[7,-124],[11,-133]],gradient(9,-157,24,-72,'#414653','#111623'));poly([[20,-160],[26,-158],[26,-81],[23,-78]],'#0d1421');
+poly([[-16,-156],[-9,-156],[-9,-143],[-14,-143],[-14,-153],[-16,-153]],'#292d3a');
+c.fillStyle='#654755';c.fillRect(-11,-145,3,3);
 c.restore()}
-function drawCouple(g,t,e){if(e<6.65)return;const a=smooth((e-6.65)/1.5),male=g.h*.49,base=g.y+g.h*.046;const boyX=g.x+g.w*.5+male*.44,girlX=g.x+g.w*.5+male*.12;c.save();c.globalAlpha=a;c.translate(0,(1-a)*18);drawBoy(boyX,base,male,t);drawGirl(girlX,base,male*.70,t);c.restore()}
+function drawCouple(g,t,e){if(e<6.65)return;const a=smooth((e-6.65)/1.5),male=g.h*.52,base=g.y+g.h*.046,scale=male/170;const boyX=g.x+g.w*.5+male*.40,girlX=boyX-male*.223;
+c.save();c.globalAlpha=a;c.translate(0,(1-a)*18);if(!reduced)c.translate(Math.sin(t*.0017)*.8,0);blockBoy(boyX,base,male,t);blockGirl(girlX,base,male*.70,t);
+// His blue sleeve reaches around her waist; the forearm and hand are painted on top of her dress.
+c.save();c.translate(boyX,base);c.scale(scale,scale);poly([[-18,-119],[-7,-116],[-13,-84],[-23,-55],[-34,-61],[-25,-98]],gradient(-18,-119,-33,-61,'#7ab6de','#3e88ba'));poly([[-23,-55],[-38,-48],[-47,-50],[-48,-58],[-35,-65],[-34,-61]],gradient(-24,-63,-48,-51,'#87c5e5','#377cad'));poly([[-48,-58],[-53,-57],[-55,-52],[-51,-47],[-47,-50]],'#e7b79b');c.restore();c.restore()}
 function drawRibbon(g,t,e){const {x,y,h,w}=g;for(let i=0;i<6;i++){const z=.19+i*.145,a=smooth((e-2.5-i*.42)/.9);if(!a)continue;const base=y-h*(1-z),left=x-w*(z*.42)+wind(z-.02,t,h),right=x+w*(z*.41)+wind(z+.04,t,h);const thick=h*(.011+z*.020);c.save();c.globalAlpha=a;const grad=c.createLinearGradient(left,base-thick,right,base+thick);grad.addColorStop(0,'#d2a34b');grad.addColorStop(.3,'#fdf1ba');grad.addColorStop(.6,'#e5cb72');grad.addColorStop(1,'#f7df90');c.lineCap='round';c.strokeStyle='#6b582f60';c.lineWidth=thick*1.35;c.beginPath();c.moveTo(left,base-thick*.72);c.bezierCurveTo(left+w*z*.17,base+thick*1.1,right-w*z*.12,base+thick*1.6,right,base+thick*.7);c.stroke();c.strokeStyle=grad;c.lineWidth=thick;c.stroke();c.strokeStyle='#fff9d4';c.lineWidth=Math.max(1,thick*.14);c.stroke();c.restore()}}
 function paintTree(t,dt){c.clearRect(0,0,W,H);const g=geometry(),{x,y,h,w}=g;const elapsed=(t-startTime)/1000,e=reduced?Math.max(8.5,elapsed):elapsed;paintFireworks(t,dt,e);
 const glow=c.createRadialGradient(x,y-8,0,x,y,w*.65);glow.addColorStop(0,'#faffffef');glow.addColorStop(1,'#ffffff00');c.fillStyle=glow;c.fillRect(x-w,y-w*.5,w*2,w);
@@ -212,9 +266,18 @@ function updateMusic(){const b=$('music');b.textContent=musicOn?'♫ Music on':'
 function startMusic(){if(!musicOn||musicTimer!==null)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Audio unavailable');if(!audio){audio=new AC();master=audio.createGain();master.gain.value=.38;master.connect(audio.destination)}audio.resume().catch(()=>{musicOn=false;stopMusic();updateMusic()});master.gain.setTargetAtTime(.38,audio.currentTime,.025);nextNote=audio.currentTime+.08;scheduleMusic()}catch(e){musicOn=false;stopMusic();updateMusic()}}
 function stopMusic(){clearTimeout(musicTimer);musicTimer=null;if(master&&audio)master.gain.setTargetAtTime(0,audio.currentTime,.025)}
 $('music').addEventListener('click',()=>{musicOn=!musicOn;musicOn?startMusic():stopMusic();updateMusic()});
-function openGift(button){if(!giftsShown||finalShown)return;finalShown=true;const r=button.getBoundingClientRect();$('love').style.setProperty('--plane-x',(r.left+r.width*.5-W*.5)+'px');$('love').style.setProperty('--plane-y',(r.top+r.height*.5-H*.5)+'px');button.classList.add('opened');document.querySelectorAll('.gift').forEach(b=>b.disabled=true);$('love').hidden=false;requestAnimationFrame(()=>$('love').classList.add('fly'));setTimeout(()=>{if(finalShown&&current==='scene'){$('replay').hidden=false;requestAnimationFrame(()=>$('replay').classList.add('show'))}},reduced?100:5400)}
+let selectedGift=0,returnTimer=null;
+const giftPanels=['love','bouquet-surprise','heart-surprise','santa-surprise'];
+function resetSurprises(){clearTimeout(returnTimer);returnTimer=null;for(const id of giftPanels){const el=$(id);el.hidden=true;el.classList.remove('fly','pop')}$('back-gifts').hidden=true;selectedGift=0;finalShown=false}
+function openGift(button){if(!giftsShown||selectedGift)return;const n=Number(button.dataset.gift);if(n<1||n>4)return;
+selectedGift=n;finalShown=true;$('gift-instruction').hidden=true;$('gifts').classList.add('in-surprise');$('replay').hidden=true;
+button.classList.add('opened');document.querySelectorAll('.gift').forEach(b=>b.disabled=true);const panel=$(giftPanels[n-1]);
+if(n===1){const r=button.getBoundingClientRect();panel.style.setProperty('--plane-x',(r.left+r.width*.5-W*.5)+'px');panel.style.setProperty('--plane-y',(r.top+r.height*.5-H*.5)+'px')}
+panel.hidden=false;requestAnimationFrame(()=>panel.classList.add(n===1?'fly':'pop'));returnTimer=setTimeout(()=>{if(selectedGift===n)$('back-gifts').hidden=false},reduced?100:n===1?5100:1050)}
+function backToGifts(){resetSurprises();$('gifts').classList.remove('in-surprise');document.querySelectorAll('.gift').forEach(b=>b.disabled=false);$('replay').hidden=false;$('replay').classList.add('show');$('music').hidden=false}
 document.querySelectorAll('.gift').forEach(b=>b.addEventListener('click',()=>openGift(b)));
-function launch(){show('scene');$('gifts').hidden=true;$('gifts').classList.remove('ready');giftsShown=false;document.querySelectorAll('.gift').forEach(b=>{b.disabled=false;b.classList.remove('opened')});$('magic').hidden=false;$('love').hidden=true;$('love').classList.remove('fly');$('replay').hidden=true;$('replay').classList.remove('show');bursts=[];magicTrail=[];lastShot=0;finalShown=false;startTime=performance.now();animation=true;startMusic();updateMusic()}
+$('back-gifts').addEventListener('click',backToGifts);
+function launch(){resetSurprises();show('scene');$('gifts').hidden=true;$('gifts').classList.remove('ready','in-surprise');$('gift-instruction').hidden=false;giftsShown=false;document.querySelectorAll('.gift').forEach(b=>{b.disabled=false;b.classList.remove('opened')});$('magic').hidden=false;$('replay').hidden=true;$('replay').classList.remove('show');$('music').hidden=false;bursts=[];magicTrail=[];lastShot=0;startTime=performance.now();animation=true;startMusic();updateMusic()}
 $('start').addEventListener('click',launch);$('replay').addEventListener('click',launch);
 buildTree();resize();addEventListener('resize',resize);requestAnimationFrame(frame);
 </script>
